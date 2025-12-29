@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cable Builder Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>Electrical Cable Builder Tool</h1>
+
+<!-- LOAD CALCULATION CARD -->
+<div class="card">
+<h2>Electrical Load Calculation</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Equipment</th>
+    <th>Load (kW)</th>
+    <th>Demand Factor</th>
+</tr>
+</thead>
+<tbody id="loadTable"></tbody>
+</table>
+
+<div class="actions">
+    <button onclick="addLoad()">Add Equipment</button>
+    <button onclick="calculateLoad()">Calculate Total Load</button>
+</div>
+
+<div id="loadResult" class="result" style="display:none;"></div>
+</div>
+
+<!-- CABLE BUILDER CARD -->
+<div class="card">
+<h2>Cable Sizing</h2>
+
+<div class="form-grid">
+    <div class="form-group">
+        <label>Total Load (kW)</label>
+        <input type="number" id="load" placeholder="Auto / Manual">
+    </div>
+
+    <div class="form-group">
+        <label>Supply Type</label>
+        <select id="phase">
+            <option value="single">Single Phase (230V)</option>
+            <option value="three">Three Phase (415V)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Power Factor</label>
+        <input type="number" id="pf" value="0.8" step="0.01">
+    </div>
+
+    <div class="form-group">
+        <label>Cable Length (m)</label>
+        <input type="number" id="length" placeholder="Enter length">
+    </div>
+</div>
+
+<div class="actions">
+    <button onclick="calculateCable()">Calculate Cable</button>
+</div>
+
+<div class="result" id="resultBox" style="display:none;">
+    <p><strong>Calculated Current:</strong> <span id="current"></span> A</p>
+    <p><strong>Recommended Cable Size:</strong> <span id="cable"></span></p>
+    <p><strong>Estimated Voltage Drop:</strong> <span id="vd"></span> %</p>
+</div>
+</div>
+</div>
+
+<footer>
+Internal Engineering Tool – Load Calculation & Cable Sizing
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
