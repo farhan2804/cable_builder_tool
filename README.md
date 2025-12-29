@@ -1,4 +1,4 @@
-##⚡ Electrical Cable Builder & Load Calculation Tool
+### ⚡ Electrical Cable Builder & Load Calculation Tool
 ### 📌 What is this? 
 
 An **Electrical Cable Builder Tool** developed using **HTML, CSS, and JavaScript** that helps engineers calculate electrical load, current, cable size, and voltage drop based on real-world electrical parameters.
